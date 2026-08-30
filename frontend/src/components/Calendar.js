@@ -1,6 +1,6 @@
 import { SlArrowLeft } from "react-icons/sl";
 import { SlArrowRight } from "react-icons/sl";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./calendar.css";
 
 
@@ -25,6 +25,7 @@ const Calendar = () => {
 
     const [currentMonth, setCurrentMonth] = useState(currentDate.getMonth());
     const [currentYear, setCurrentYear] = useState(currentDate.getFullYear());
+    const [selectedDay, setSelectedDay] = useState(currentDate.getDate());
 
     // Get How many days in a month and First day of month
     const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
@@ -38,6 +39,15 @@ const Calendar = () => {
     const nextMonth = () => {
         setCurrentMonth((prevMonth) => (prevMonth === 11 ? 0 : prevMonth + 1));
         setCurrentYear((prevYear) => (currentMonth === 11 ? prevYear + 1: prevYear));
+    }
+
+    useEffect(() => {
+        console.log(`Selected Date: ${selectedDay}-${currentMonth+1}-${currentYear}`);
+    }, [selectedDay]);
+
+    const handleDayClick = (e) => {
+        const clickedDay = e.target.textContent;
+        setSelectedDay(clickedDay);
     }
 
     return (
@@ -54,7 +64,7 @@ const Calendar = () => {
                 <div className="weekdays">
                     {daysOfWeek.map((day) => <span key={day}>{day}</span>)}
                 </div>
-                <div className="days">
+            <div className="days" onClick={handleDayClick}>
                     {[...Array(firstDayOfMonth).keys()].map((_, index) => <span key={`empty-${index}`}/>)}
                     {[...Array(daysInMonth).keys()].map((day) => 
                         <span 

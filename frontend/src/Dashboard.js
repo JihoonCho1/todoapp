@@ -46,9 +46,7 @@ function Dashboard({ user, setUser }) {
 
                 {/* Calendar UI */}
                 <Calendar className="calendar-view"></Calendar>
-            </div>
-
-            
+            </div>            
 
             {/* Navigation Bottom bar */}
             <div className="bottom-container">
