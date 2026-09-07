@@ -12,18 +12,24 @@ import { BsEmojiSmile } from "react-icons/bs";
 
 import Calendar from "./components/Calendar";
 import EditStatus from "./components/EditStatus";
+import AddTodoComponent from "./components/AddTodo";
 
 
 
 function Dashboard({ user, setUser }) {
     const [isProfileEditOpen, setProfileEditOpen] = useState(false);
-    
+    const [isAddTodoOpen, setAddTodoOpen] = useState(false);
+    const [selectedDate, setSelectedDate] = useState(null);
+
     const handleBannerClick = () => {
         setProfileEditOpen(true);
     }
 
+    const handleAddTodoClick = () => {
+        setAddTodoOpen(true);
+    }
+
     return (
-        
         <div className="dashboard-container">
             <title>Dashboard</title>
 
@@ -45,7 +51,10 @@ function Dashboard({ user, setUser }) {
                 </div>
 
                 {/* Calendar UI */}
-                <Calendar className="calendar-view"></Calendar>
+                <Calendar 
+                    className="calendar-view"
+                    setSelectedDate={setSelectedDate}
+                />
             </div>            
 
             {/* Navigation Bottom bar */}
@@ -54,7 +63,9 @@ function Dashboard({ user, setUser }) {
                     <button className="wrap-icon"><AiFillHome id="home-button"/></button>
                 </div>
                 <div id="add-category-group">
-                    <button className="wrap-icon"><FaPlus id="add-category-button"></FaPlus></button>
+                    <button className="wrap-icon" onClick={handleAddTodoClick}>
+                        <FaPlus id="add-category-button"/>
+                    </button>
                 </div>
                 <div id="profile-group">
                     <button className="wrap-icon"><Link to="/profile"><BsPersonFill id="profile-button"/></Link></button>
@@ -65,6 +76,13 @@ function Dashboard({ user, setUser }) {
                 user={user}
                 setUser={setUser}
                 onClose={() => setProfileEditOpen(false)}
+            />
+            <AddTodoComponent 
+                isOpen={isAddTodoOpen}
+                user={user}
+                setUser={setUser}
+                selectedDate={selectedDate}
+                onClose={() => setAddTodoOpen(false)}
             />
         </div>
     );

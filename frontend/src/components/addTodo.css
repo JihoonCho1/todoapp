@@ -1,0 +1,104 @@
+.overlay {
+    position: fixed;
+    z-index: 1000;
+}
+.header-contents {
+    position: relative;
+    padding-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+}
+
+.add-todo-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.todo-contents {
+    position: flex;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 400px;
+    max-width: 90%;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.date {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.date-arrow {
+    cursor: pointer;
+    color: rgba(0, 0, 0, 0.6);
+    width: 1.5rem;
+    height: auto;
+}
+
+.date-arrow:hover {
+    transform: scale(1.2);
+    transition: 0.2s ease;
+}
+
+#close-button {
+    position: absolute;
+    right: 0;
+    cursor: pointer;
+}
+
+.input-text {
+    display: flex;
+    margin-left: 0;
+}
+
+.input-box-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 1rem;
+    transition: 0.2s ease;
+}
+
+.input-box-wrapper:focus-within {
+    border: 1.2px solid rgba(0, 0, 0, 0.6);
+}
+
+.add-todo-message-field {
+    width: 100%;
+    height: 3rem;
+    font-size: 16px;
+    padding-left: 10px;
+    background: none;
+    border: none;
+    outline: none;
+}
+
+.save-button {
+    display: flex;
+    margin-top: 1.5rem;
+    margin-left: auto;
+    padding: 10px 16px;
+    background-color: black;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.2s ease;
+}

@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import "./calendar.css";
 
 
-const Calendar = () => {
+function Calendar({ setSelectedDate }) {
     const daysOfWeek = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const monthsOfYear = [
         "January", 
@@ -25,29 +25,53 @@ const Calendar = () => {
 
     const [currentMonth, setCurrentMonth] = useState(currentDate.getMonth());
     const [currentYear, setCurrentYear] = useState(currentDate.getFullYear());
-    const [selectedDay, setSelectedDay] = useState(currentDate.getDate());
+    const [currentDay, setCurrentDay] = useState(currentDate.getDate());
+    const [isModalOpen, setIsModalOpen] = useState(false);
 
     // Get How many days in a month and First day of month
     const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
     const firstDayOfMonth = new Date(currentYear, currentMonth, 1).getDay();
 
+    // Previous Month
     const prevMonth = () => {
         setCurrentMonth((prevMonth) => (prevMonth === 0 ? 11 : prevMonth - 1));
         setCurrentYear((prevYear) => (currentMonth === 0 ? prevYear - 1: prevYear));
     }
 
+    // Next Month
     const nextMonth = () => {
         setCurrentMonth((prevMonth) => (prevMonth === 11 ? 0 : prevMonth + 1));
         setCurrentYear((prevYear) => (currentMonth === 11 ? prevYear + 1: prevYear));
     }
 
+    // Log selected Date
     useEffect(() => {
-        console.log(`Selected Date: ${selectedDay}-${currentMonth+1}-${currentYear}`);
-    }, [selectedDay]);
+        console.log(`Selected Date: ${currentDay}-${currentMonth+1}-${currentYear}`);
+    }, [currentDay]);
 
-    const handleDayClick = (e) => {
-        const clickedDay = e.target.textContent;
-        setSelectedDay(clickedDay);
+    // Set Selected Date when a day is clicked
+    const handleDayClick = (dayNumber) => {
+        setCurrentDay(dayNumber);
+        
+        const formattedDate = formatDate(dayNumber);
+
+        setSelectedDate(formattedDate);
+    }
+
+    // Format Date to DDth of MONTH, YYYY
+    const formatDate = (dayNumber) => {
+        let suffix = 'th';
+
+        // If the day is 1, 21, or 31, use 'st'
+        if (dayNumber % 10 === 1 && dayNumber !== 11) {
+            suffix = 'st';
+        } else if (dayNumber % 10 === 2 && dayNumber !== 12) {
+            suffix = 'nd';
+        } else if (dayNumber % 10 === 3 && dayNumber !== 13) {
+            suffix = 'rd';
+        }
+
+        return `${dayNumber}${suffix} of ${monthsOfYear[currentMonth]}`;
     }
 
     return (
@@ -64,18 +88,28 @@ const Calendar = () => {
                 <div className="weekdays">
                     {daysOfWeek.map((day) => <span key={day}>{day}</span>)}
                 </div>
-            <div className="days" onClick={handleDayClick}>
-                    {[...Array(firstDayOfMonth).keys()].map((_, index) => <span key={`empty-${index}`}/>)}
-                    {[...Array(daysInMonth).keys()].map((day) => 
-                        <span 
-                            key={day + 1} 
-                            className={
-                                day + 1 === currentDate.getDate() &&
-                                currentMonth === currentDate.getMonth() &&
-                                currentYear === currentDate.getFullYear()
-                                 ? 'current-day' : ''}>
-                            {day + 1}
-                        </span>)}
+            <div className="days">
+                    {[...Array(firstDayOfMonth).keys()].map((_, index) => (<span key={`empty-${index}` } className="empty"/>))}
+                    {[...Array(daysInMonth).keys()].map((dayIndex) => {
+                        const dayNum = dayIndex + 1;
+                        const isToday =
+                            dayNum === currentDate.getDate() &&
+                            currentMonth === currentDate.getMonth() &&
+                            currentYear === currentDate.getFullYear();
+                        
+                        const isSelected = dayNum === Number(currentDay);
+
+                        return (
+                            <span
+                                key={dayNum}
+                                className={`day ${isToday ? 'current-day' : ''} ${isSelected ? 'selected-day' : ''}`}
+                                onClick={() => handleDayClick(dayNum)}
+                            >
+                                {dayNum}
+                            </span>
+                        );
+                    })}
+                    
                 </div>
             </div>
         </div>

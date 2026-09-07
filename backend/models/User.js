@@ -31,7 +31,7 @@ const userSchema = new mongoose.Schema({
     },
     statusEmoji: {
         type: String,
-        default: "💭"
+        default: ""
     }
 
 }, {timestamps: true});

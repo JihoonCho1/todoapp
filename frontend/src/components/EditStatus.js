@@ -31,7 +31,6 @@ function EditStatus({isOpen, user, setUser, onClose}) {
 
     if (!isOpen) return null;
     
-
     return (
         <div className="overlay">
             <div className="emoji-picker-container">

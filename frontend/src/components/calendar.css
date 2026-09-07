@@ -63,8 +63,12 @@
 }
 
 .days {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    row-gap: 2.3rem;
+    column-gap: 0;
+    justify-items: center;
+    align-items: center;
 }
 
 .days span {
@@ -90,5 +94,28 @@
     background-color: black;
     border-radius: 50%;
     z-index: -1;
+}
+
+.days span.day {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.days span.selected-day {
+    background-color: #ff753f !important;
+    color: white;
+    font-weight: bold;
+}
+
+.days span.day:hover:not(.selected-day):not(.current-day) {
+    background-color: #f0f0f0;
+    color: black;
 }
 
