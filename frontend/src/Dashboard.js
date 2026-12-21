@@ -20,14 +20,23 @@ function Dashboard({ user, setUser }) {
     const [isProfileEditOpen, setProfileEditOpen] = useState(false);
     const [isAddTodoOpen, setAddTodoOpen] = useState(false);
     const [selectedDate, setSelectedDate] = useState(null);
+    const [todos, setTodos] = useState([]);
 
     const handleBannerClick = () => {
         setProfileEditOpen(true);
     }
 
-    const handleAddTodoClick = () => {
-        setAddTodoOpen(true);
-    }
+    const handleAddTodo = (newTodo) => {
+        setTodos((prev) => [
+            ...prev,
+            {
+                id: Date.now(),
+                title: newTodo.title,
+                date: newTodo.date || new Date().toISOString().slice(0, 10),
+                completed: false,
+            },
+        ]);
+    };
 
     return (
         <div className="dashboard-container">
@@ -55,7 +64,17 @@ function Dashboard({ user, setUser }) {
                     className="calendar-view"
                     setSelectedDate={setSelectedDate}
                 />
-            </div>            
+            </div>
+
+            {/* Right Side Container */}
+            <section className="right-side-container">
+                <div className="todo-header">
+                    <h2>Todo List</h2>
+                    <div className="todo-list">
+                        <p>Hello this is right side container</p>
+                    </div>
+                </div>
+            </section>
 
             {/* Navigation Bottom bar */}
             <div className="bottom-container">
@@ -63,7 +82,7 @@ function Dashboard({ user, setUser }) {
                     <button className="wrap-icon"><AiFillHome id="home-button"/></button>
                 </div>
                 <div id="add-category-group">
-                    <button className="wrap-icon" onClick={handleAddTodoClick}>
+                    <button className="wrap-icon" onClick={handleAddTodo}>
                         <FaPlus id="add-category-button"/>
                     </button>
                 </div>

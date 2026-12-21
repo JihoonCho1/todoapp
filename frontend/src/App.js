@@ -43,7 +43,6 @@ function Home() {
   }, []);
 
   return (
-    // if observed, change design of navigation bar
     <div className="home-container">
       <div className="App">
         <nav className={`NavBar ${active ? 'visible' : ''}`}>
@@ -71,16 +70,6 @@ function Home() {
           <p className="prompt">Plan Better <br></br>Because<br></br>Today Matters</p>
           <Link id="startbtn" to="/Signup">Get Started</Link>
         </div>
-
-        {/* Section where it changes the design of navigation bar when observed */}
-        <div className="bodyobserver" ref={ref}>
-          <h2></h2>
-        </div>
-
-        <div className='bodysection'>
-          <h2>Start adding your schedule today</h2>
-        </div>
-
       </div>
     </div>
   );

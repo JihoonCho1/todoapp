@@ -268,16 +268,6 @@ body .home-container {
   font-weight: 2px;
 }
 
-.App .test {
-  position: absolute;
-  left: 50%;  
-  transform: translateX(-50%);
-  margin-top: 100%;
-}
 
-.App .bodyobserver {
-  position: absolute;
-  top: 150vh;
-  padding-bottom: 100%;
-}
+
 
