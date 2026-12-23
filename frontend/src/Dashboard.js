@@ -68,11 +68,9 @@ function Dashboard({ user, setUser }) {
 
             {/* Right Side Container */}
             <section className="right-side-container">
-                <div className="todo-header">
-                    <h2>Todo List</h2>
-                    <div className="todo-list">
-                        <p>Hello this is right side container</p>
-                    </div>
+                <h2>Todo List</h2>
+                <div className="todo-list">
+                    <p>Hello this is right side container</p>
                 </div>
             </section>
 

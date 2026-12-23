@@ -49,19 +49,17 @@ function Calendar({ setSelectedDate }) {
         console.log(`Selected Date: ${currentDay}-${currentMonth+1}-${currentYear}`);
     }, [currentDay]);
 
-    // Set Selected Date when a day is clicked
-    const handleDayClick = (dayNumber) => {
-        setCurrentDay(dayNumber);
-        
-        const formattedDate = formatDate(dayNumber);
-
-        setSelectedDate(formattedDate);
+    // Format Date to YYYY-MM-DD for API / DB query
+    const formatApiDate = (year, monthIndex, dayNumber) => {
+        const yyyy = String(year);
+        const mm = String(monthIndex + 1).padStart(2, '0'); // monthIndex is 0-based
+        const dd = String(dayNumber).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
     }
 
-    // Format Date to DDth of MONTH, YYYY
-    const formatDate = (dayNumber) => {
+    // Format Date to DDth of MONTH, YYYY for Display only
+    const formatDisplayDate = (dayNumber) => {
         let suffix = 'th';
-
         // If the day is 1, 21, or 31, use 'st'
         if (dayNumber % 10 === 1 && dayNumber !== 11) {
             suffix = 'st';
@@ -72,6 +70,15 @@ function Calendar({ setSelectedDate }) {
         }
 
         return `${dayNumber}${suffix} of ${monthsOfYear[currentMonth]}`;
+    }
+
+    // Set Selected Date when a day is clicked
+    const handleDayClick = (dayNumber) => {
+        setCurrentDay(dayNumber);
+        
+        const formattedDate = formatDisplayDate(dayNumber);
+
+        setSelectedDate(formattedDate);
     }
 
     return (

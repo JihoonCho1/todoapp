@@ -11,6 +11,7 @@ body {
     width: 100%;
     max-width: 100vw;
     min-height: 100vh;
+    align-items: stretch;
     margin: 0;
     position: static;
     transform: none;
@@ -50,7 +51,7 @@ body {
     align-items: center;
     justify-content: center;
     gap: 24px;
-    padding: 32px;
+    padding: 48px 32px 96px;
     box-sizing: border-box;
 }
 
@@ -69,18 +70,19 @@ body {
     max-width: 100%;
 }
 
-.right-side-containter {
+.right-side-container {
+    position: relative;
     display: flex;
     min-width: 0;
-    height: 100%;
+    justify-content: center;
     flex-direction: column;
-    padding: 40px 48px 96px;
+    padding: 48px 40px 96px 32px;
     box-sizing: border-box;
     overflow-y: auto;
-    background: transparent;
     position: relative;
-    z-index: 1;
 }
+
+
 
 .wrap-icon {
     background: none;
